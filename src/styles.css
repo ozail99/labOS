@@ -1,0 +1,235 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-arabic: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+  --font-latin: "Inter", monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ============================================================
+ * LabOS palette — raw brand variables (dark default + light)
+ * ============================================================ */
+:root,
+[data-theme="dark"],
+.dark {
+  --page-bg: #090A0D;
+  --side-bg: #0C0E12;
+  --top-bg: #0C0E12;
+  --card-bg: #111318;
+  --card-bg2: #0F1115;
+  --border-c: #1D2030;
+  --accent-c: #4C6FA8;
+  --accent-dim: rgba(76, 111, 168, 0.14);
+  --text-pri: #E8E2D9;
+  --text-sec: #686E80;
+  --success: #52A878;
+  --danger: #E05252;
+  --info: #5B8FD4;
+  --purple: #A878D4;
+  --teal: #5DCAA5;
+  --input-bg: #0C0E12;
+}
+
+[data-theme="light"],
+:root:not(.dark):not([data-theme="dark"]) {
+  --page-bg: #F0F2F8;
+  --side-bg: #FFFFFF;
+  --top-bg: #FFFFFF;
+  --card-bg: #FFFFFF;
+  --card-bg2: #F8F9FC;
+  --border-c: #DDE1EE;
+  --accent-c: #1E3A6E;
+  --accent-dim: rgba(30, 58, 110, 0.10);
+  --text-pri: #1A1C2E;
+  --text-sec: #5A6278;
+  --success: #3D9660;
+  --danger: #CC3E3E;
+  --info: #3A72C0;
+  --purple: #8C5CC0;
+  --teal: #3D9690;
+  --input-bg: #F8F9FC;
+}
+
+/* ============================================================
+ * Map LabOS palette → shadcn semantic tokens
+ * ============================================================ */
+:root {
+  --radius: 0.75rem;
+  --background: var(--page-bg);
+  --foreground: var(--text-pri);
+  --card: var(--card-bg);
+  --card-foreground: var(--text-pri);
+  --popover: var(--card-bg);
+  --popover-foreground: var(--text-pri);
+  --primary: var(--accent-c);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--card-bg2);
+  --secondary-foreground: var(--text-pri);
+  --muted: var(--card-bg2);
+  --muted-foreground: var(--text-sec);
+  --accent: var(--accent-dim);
+  --accent-foreground: var(--accent-c);
+  --destructive: var(--danger);
+  --destructive-foreground: #ffffff;
+  --border: var(--border-c);
+  --input: var(--input-bg);
+  --ring: var(--accent-c);
+  --chart-1: var(--accent-c);
+  --chart-2: var(--info);
+  --chart-3: var(--success);
+  --chart-4: var(--danger);
+  --chart-5: var(--purple);
+  --sidebar: var(--side-bg);
+  --sidebar-foreground: var(--text-pri);
+  --sidebar-primary: var(--accent-c);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: var(--accent-dim);
+  --sidebar-accent-foreground: var(--accent-c);
+  --sidebar-border: var(--border-c);
+  --sidebar-ring: var(--accent-c);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    font-family: var(--font-arabic);
+  }
+
+  html {
+    direction: rtl;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-arabic);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  .font-latin,
+  code,
+  pre,
+  .tabular {
+    font-family: var(--font-latin);
+  }
+
+  /* Subtle gradient background for app shell */
+  .bg-app-gradient {
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in oklab, var(--primary) 18%, transparent), transparent 70%),
+      linear-gradient(180deg, var(--background), var(--background));
+  }
+}
+
+/* ── Lab-A Dashboard Design Tokens ─────────────────────────────── */
+:root {
+  --navy-950: #0A1628;
+  --navy-900: #0F1F38;
+  --navy-800: #15294A;
+  --navy-700: #1E3559;
+  --navy-600: #2A4470;
+  --navy-500: #3B5687;
+  --navy-400: #5A739F;
+  --navy-300: #8B9DBF;
+  --bg: #F4F6FB;
+  --bg-2: #EDF1F8;
+  --surface: #FFFFFF;
+  --surface-2: #F8FAFC;
+  --border: #E4E9F2;
+  --border-2: #D5DCEA;
+  --border-strong: #B8C2D6;
+  --text: #0F1F38;
+  --text-2: #3B4D6B;
+  --text-3: #6B7A95;
+  --gold-50: #FBF6E8;
+  --gold-300: #D9B95A;
+  --gold-400: #C9A23C;
+  --gold-500: #B6892A;
+  --gold-600: #927019;
+  --gold-on-dark: #E9C667;
+  --green-500: #1E9E5A;
+  --amber-500: #D08B14;
+  --red-500: #D43A3A;
+  --blue-500: #2864C8;
+  --purple-500: #6443C5;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+.dark {
+  --navy-950: #0A1628;
+  --navy-900: #0F1F38;
+  --bg: #0C111E;
+  --bg-2: rgba(255,255,255,0.05);
+  --surface: #111827;
+  --surface-2: #1a2235;
+  --border: rgba(255,255,255,0.08);
+  --text: #EEF2FF;
+  --text-2: #9BA8C4;
+  --text-3: #6B7A95;
+  --gold-300: #E9C667;
+  --gold-400: #D9B55A;
+  --gold-500: #C9A23C;
+  --gold-on-dark: #E9C667;
+  --green-500: #4ED88A;
+  --amber-500: #FBBF24;
+  --red-500: #F87171;
+  --blue-500: #60A5FA;
+  --purple-500: #A78BFA;
+}
+
+/* ── Animations ─────────────────────────────────────────────────── */
+@keyframes labos-pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(78, 216, 138, 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(78, 216, 138, 0); }
+}
+@keyframes labos-pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 58, 58, 0.55); }
+  50% { box-shadow: 0 0 0 6px rgba(212, 58, 58, 0); }
+}
+@keyframes labos-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pulse-dot-green { animation: labos-pulse-green 2s cubic-bezier(0.4,0,0.6,1) infinite; }
+.pulse-dot-red   { animation: labos-pulse-red   2s cubic-bezier(0.4,0,0.6,1) infinite; }
+.animate-fade-in { animation: labos-fade-in 0.4s ease-out both; }
